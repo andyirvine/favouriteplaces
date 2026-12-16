@@ -12,7 +12,7 @@
 - Single `main` branch, no CI/CD pipeline configured — deploys are manual via `fly deploy`
 
 ## Hosting — three separate services
-1. **Application:** Fly.io, app name `favplace`, region `lhr` (London). Single always-on `shared-cpu-1x` / 512MB machine (~$3–4/mo). Kept always-on deliberately to avoid cold starts.
+1. **Application:** Fly.io, app name `favplace`, region `lhr` (London). Single `shared-cpu-1x` / 512MB machine. Auto-stops when idle and auto-starts on the next request (to save money), so the first visit after a quiet period has a cold start of a few seconds.
 2. **Database:** Neon — free-tier serverless Postgres, separate from the app. Auto-suspends when idle, auto-wakes on connection (no manual resume needed).
 3. **Images:** Cloudinary — free tier, entirely separate from both of the above.
 
